@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Top 920 Candidates - Software Engineer, Hippocampus V2</title>
+
+  <style>
+    :root { --controls-h: 0px; }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 20px;
+      line-height: 1.6;
+      background: #fff;
+      overflow: visible;
+    }
+
+    h1 {
+      border-bottom: 2px solid #333;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding: 16px;
+      background: #f5f5f5;
+      border-radius: 8px;
+      flex-wrap: wrap;
+
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      border: 1px solid #e2e2e2;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .controls label { font-weight: 500; color: #555; }
+
+    .controls select {
+      padding: 8px 12px;
+      font-size: 0.95rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      background: #fff;
+      min-width: 200px;
+    }
+
+    .controls .count { color: #666; margin-left: auto; }
+
+    .meta {
+      color: #666;
+      font-size: 0.9rem;
+      margin-bottom: 24px;
+    }
+
+    #candidates-container { overflow: visible; }
+
+    .candidate {
+      margin-bottom: 24px;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      background: #fafafa;
+
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 16px;
+      align-items: start;
+
+      overflow: visible;
+    }
+
+    .candidate.hidden { display: none; }
+
+    .candidate-header,
+    .candidate-meta,
+    .statements {
+      grid-column: 1;
+    }
+
+    .candidate-name {
+      font-size: 1.1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .candidate-name a {
+      color: #0066cc;
+      text-decoration: none;
+    }
+
+    .candidate-name a:hover { text-decoration: underline; }
+
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-decoration: none !important;
+    }
+
+    .link-btn.greenhouse { background: #e8f5e9; color: #2e7d32; }
+    .link-btn.linkedin { background: #e3f2fd; color: #1565c0; }
+
+    .candidate-meta {
+      color: #666;
+      font-size: 0.9rem;
+      display: flex;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .rank {
+      background: #333;
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+
+    .statements {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #e0e0e0;
+    }
+
+    .statement-item {
+      background: #fff;
+      border-left: 3px solid #4a90d9;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      border-radius: 0 6px 6px 0;
+    }
+
+    /* Feedback panel */
+    .feedback {
+      grid-column: 2;
+      position: sticky;
+      top: calc(var(--controls-h) + 12px);
+      align-self: start;
+      z-index: 2;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .feedback-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: block;
+      color: #555;
+    }
+
+    .feedback-text {
+      width: 100%;
+      min-height: 140px;
+      resize: vertical;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font: inherit;
+    }
+
+    .feedback-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .feedback-clear {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      background: #f5f5f5;
+      cursor: pointer;
+    }
+
+    .feedback-clear:hover { opacity: 0.85; }
+
+    .feedback-saved {
+      font-size: 0.8rem;
+      color: #666;
+    }
+
+    .rps-row {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      user-select: none;
+    }
+
+    .rps-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+    }
+
+    .decline-reason { margin-top: 10px; }
+
+    .decline-reason label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #555;
+    }
+
+    .decline-reason select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font: inherit;
+      background: #fff;
+    }
+
+    .candidate-main {
+      grid-column: 1;
+      min-width: 0;
+    }
+
+    .highlighted {
+      background-color: #fff3a0;
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+.highlighted-yellow {
+  background-color: #fff3a0;
+  padding: 0 2px;
+  border-radius: 2px;
+}
+
+.highlighted-gray {
+  background-color: #e0e0e0;
+  padding: 0 2px;
+  border-radius: 2px;
+}
+
+    @media (max-width: 900px) {
+      .candidate { grid-template-columns: 1fr; }
+      .feedback { grid-column: 1; position: static; }
+    }
+.better-fit-note {
+  margin-top: 6px;
+}
+
+.better-fit-text {
+  width: 100%;
+  min-height: 60px;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font: inherit;
+}
+  </style>
+</head>
+
+<body>
+
+  <h1>Top Candidates - Software Engineer, Hippocampus V2</h1>
+
+  <div class="controls">
+    <label for="season-filter">Filter by Season:</label>
+    <select id="season-filter" onchange="filterCandidates()">
+      <option value="">All Seasons</option>
+    </select>
+
+    <span class="count" id="visible-count">920 candidates</span>
+
+    <span class="count">
+      RPS: <strong id="rps-count-value">0</strong>
+    </span>
+
+<button type="button" id="highlight-btn">Highlight</button>
+<button type="button" id="highlight-gray-btn">Highlight (Gray)</button>
+    <!-- JSON controls -->
+    <button type="button" id="export-json-btn">Export JSON</button>
+
+    <label style="display:inline-flex;align-items:center;gap:6px;">
+      Import JSON
+      <input type="file" id="import-json-input" accept="application/json">
+    </label>
+  </div>
+
+  <div class="meta">
+    <strong>Exported:</strong> 1/22/2026, 3:12:49 PM
+  </div>
